@@ -5,6 +5,7 @@ class AthleteApplicationModel {
       phone,
       instagramUsername,
       tiktokUsername,
+      youtubeUsername,
       city,
       trainingFocus,
       reason,
@@ -19,6 +20,7 @@ class AthleteApplicationModel {
     this.phone,
     this.instagramUsername,
     this.tiktokUsername,
+    this.youtubeUsername,
     this.city,
     this.trainingFocus,
     this.reason,
@@ -34,6 +36,7 @@ class AthleteApplicationModel {
     phone = json["phone"];
     instagramUsername = json["instagram_username"];
     tiktokUsername = json["tiktok_username"];
+    youtubeUsername = json["youtube_username"];
     city = json["city"];
     trainingFocus = json["training_focus"];
     reason = json["reason"];

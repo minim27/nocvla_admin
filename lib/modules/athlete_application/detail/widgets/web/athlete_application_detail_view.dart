@@ -60,6 +60,11 @@ class AthleteApplicationDetailView extends StatelessWidget {
                 onTap: controller.openTiktok,
               ),
               _DetailField(
+                label: "YouTube",
+                value: application?.youtubeUsername,
+                onTap: controller.openYoutube,
+              ),
+              _DetailField(
                 label: "Tanggal daftar",
                 value: application?.createdAt == null
                     ? null
