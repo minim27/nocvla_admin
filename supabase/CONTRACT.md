@@ -48,7 +48,8 @@ Kunci `m_configurations`: `LINK_DISCORD`, `WA_NUMBER`, `WA_TEMPLATE`, `INSTAGRAM
 
 | Tabel | Kolom | Akses |
 |---|---|---|
-| `m_athlete_application` | `name`, `email`, `phone`, `instagram_username`, `tiktok_username`, `city`, `training_focus`, `reason`, `photo_path`, `status` | `email` dan `tiktok_username` tidak lagi diisi form Katalog. `photo_path` menunjuk bucket privat `applications` (publik hanya unggah, admin baca lewat signed URL). Publik hanya bisa kirim dengan status `pending`. Baca dan ubah khusus admin |
+| `m_athlete_application` | `name`, `email`, `phone`, `instagram_username`, `tiktok_username`, `youtube_username`, `city`, `training_focus`, `reason`, `photo_path`, `status` | `email` tidak lagi diisi form Katalog. `tiktok_username` dan `youtube_username` opsional. `photo_path` menunjuk bucket privat `applications` (publik hanya unggah, admin baca lewat signed URL). Publik hanya bisa kirim dengan status `pending`. Baca dan ubah khusus admin |
+| `m_athlete_profile` | `athlete_id` (PK, FK `m_athlete`, cascade), `application_id`, `phone`, `city`, `instagram_username`, `tiktok_username`, `youtube_username`, `training_focus` | Khusus admin. Dipisah dari `m_athlete` karena `m_athlete` dibaca publik. Diisi otomatis saat Approve pendaftaran, bisa diedit di Admin → Atlet |
 | `t_contact_messages` | `name`, `contact`, `topic`, `message`, `status` (`unread`, `read`) | Publik hanya bisa kirim dengan status `unread` (maks 3 per kontak per 24 jam, 30 per jam). Baca dan ubah khusus admin |
 | `m_app_settings` | `is_early_access`, `early_access_end_at`, `early_access_password` (hash bcrypt) | Khusus admin |
 | `t_wa_orders` | `code`, `customer_name`, `customer_phone`, `address`, `athlete_id`, `subtotal`, `discount`, `shipping_fee`, `courier`, `awb`, `status`, `stock_deducted`, `paid_at` | Baca khusus admin, tulis lewat RPC |

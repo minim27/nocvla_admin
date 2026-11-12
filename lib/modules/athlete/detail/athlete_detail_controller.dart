@@ -17,6 +17,15 @@ class AthleteDetailController extends BaseController {
 
   var txtCode = TextEditingController();
   var txtName = TextEditingController();
+  var txtPhone = TextEditingController();
+  var txtCity = TextEditingController();
+  var txtInstagram = TextEditingController();
+  var txtTiktok = TextEditingController();
+  var txtYoutube = TextEditingController();
+
+  var focusOptions = <String>[].obs;
+  var trainingFocus = Rxn<String>();
+  dynamic applicationId;
 
   var picture = Rxn<AthletePicture>();
   var isActive = false.obs;
@@ -36,6 +45,11 @@ class AthleteDetailController extends BaseController {
   void onClose() {
     txtCode.dispose();
     txtName.dispose();
+    txtPhone.dispose();
+    txtCity.dispose();
+    txtInstagram.dispose();
+    txtTiktok.dispose();
+    txtYoutube.dispose();
     for (final row in assignments) {
       row.dispose();
     }
@@ -55,6 +69,14 @@ class AthleteDetailController extends BaseController {
       err: (err) => showErrSnackbar(msg: err),
     );
 
+    final reqFocus = await athleteApplicationRepo.listAllTrainingFocus();
+    await reqFocus.responseHandler(
+      res: (res) {
+        focusOptions.value = (res as List).map((e) => "${e["name"]}").toList();
+      },
+      err: (err) => showErrSnackbar(msg: err),
+    );
+
     if (params.id != null) {
       final req = await athleteRepo.detailAthlete(id: params.id);
       await req.responseHandler(
@@ -66,6 +88,15 @@ class AthleteDetailController extends BaseController {
           if (athlete.picture != null) {
             picture.value = AthletePicture(existingPath: athlete.picture);
           }
+
+          final profile = athlete.profile;
+          txtPhone.text = profile?.phone ?? "";
+          txtCity.text = profile?.city ?? "";
+          txtInstagram.text = profile?.instagramUsername ?? "";
+          txtTiktok.text = profile?.tiktokUsername ?? "";
+          txtYoutube.text = profile?.youtubeUsername ?? "";
+          trainingFocus.value = profile?.trainingFocus;
+          applicationId = profile?.applicationId;
         },
         err: (err) => showErrSnackbar(msg: err),
       );
@@ -120,6 +151,9 @@ class AthleteDetailController extends BaseController {
   }
 
   void toggleActive({required bool value}) => isActive.value = value;
+
+  void selectTrainingFocus({required String? value}) =>
+      trainingFocus.value = value;
 
   void addAssignmentRow() => assignments.add(AthleteAssignmentRow());
 
@@ -214,6 +248,35 @@ class AthleteDetailController extends BaseController {
     }
 
     if (hasError || athleteId == null) {
+      isLoadingAction.value = false;
+      return;
+    }
+
+    String? text(TextEditingController txt) =>
+        txt.text.trim().isEmpty ? null : txt.text.trim();
+
+    final reqProfile = await athleteRepo.upsertProfile(
+      body: {
+        "athlete_id": athleteId,
+        "application_id": applicationId,
+        "phone": text(txtPhone),
+        "city": text(txtCity),
+        "instagram_username": text(txtInstagram),
+        "tiktok_username": text(txtTiktok),
+        "youtube_username": text(txtYoutube),
+        "training_focus": trainingFocus.value,
+        "updated_at": DateTime.now().toUtc().toIso8601String(),
+      },
+    );
+    await reqProfile.responseHandler(
+      res: (res) {},
+      err: (err) {
+        hasError = true;
+        showErrSnackbar(msg: err);
+      },
+    );
+
+    if (hasError) {
       isLoadingAction.value = false;
       return;
     }

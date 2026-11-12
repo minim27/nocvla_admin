@@ -1,6 +1,9 @@
+import 'athlete_profile_model.dart';
+
 class AthleteModel {
   dynamic id, picture, code, name, createdAt, updatedAt, isActive;
   List<String>? assignedProducts;
+  AthleteProfileModel? profile;
 
   AthleteModel({
     this.id,
@@ -11,6 +14,7 @@ class AthleteModel {
     this.updatedAt,
     this.isActive,
     this.assignedProducts,
+    this.profile,
   });
 
   AthleteModel.fromJson(Map<String, dynamic> json) {
@@ -24,5 +28,8 @@ class AthleteModel {
     assignedProducts = (json["assignments"] as List?)
         ?.map((e) => e["product"]["name"] as String)
         .toList();
+    profile = json["profile"] == null
+        ? null
+        : AthleteProfileModel.fromJson(json["profile"]);
   }
 }

@@ -9,10 +9,13 @@ import '../../../shared/widgets/my_page_header.dart';
 import '../../../shared/widgets/my_scaffold.dart';
 import 'athlete_detail_controller.dart';
 import 'widgets/mobile/m_athlete_form.dart';
+import 'widgets/mobile/m_athlete_info.dart';
 import 'widgets/mobile/m_athlete_products.dart';
 import 'widgets/tab/t_athlete_form.dart';
+import 'widgets/tab/t_athlete_info.dart';
 import 'widgets/tab/t_athlete_products.dart';
 import 'widgets/web/athlete_form.dart';
+import 'widgets/web/athlete_info.dart';
 import 'widgets/web/athlete_products.dart';
 
 class AthleteDetailPage extends GetView<AthleteDetailController> {
@@ -32,16 +35,20 @@ class AthleteDetailPage extends GetView<AthleteDetailController> {
               final isTab = width >= 768;
 
               final Widget form;
+              final Widget info;
               final Widget products;
 
               if (isDesktop) {
                 form = AthleteForm(controller: controller);
+                info = AthleteInfo(controller: controller);
                 products = AthleteProducts(controller: controller);
               } else if (isTab) {
                 form = TAthleteForm(controller: controller);
+                info = TAthleteInfo(controller: controller);
                 products = TAthleteProducts(controller: controller);
               } else {
                 form = MAthleteForm(controller: controller);
+                info = MAthleteInfo(controller: controller);
                 products = MAthleteProducts(controller: controller);
               }
 
@@ -74,6 +81,8 @@ class AthleteDetailPage extends GetView<AthleteDetailController> {
                         ),
                         SizedBox(height: 20),
                         form,
+                        SizedBox(height: 20),
+                        info,
                         SizedBox(height: 20),
                         products,
                       ],

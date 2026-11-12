@@ -63,7 +63,21 @@ class AthleteApplicationDetailController extends BaseController {
     if (username == null || username.toString().trim().isEmpty) return;
 
     await launchUrl(
-      Uri.parse("https://www.tiktok.com/@$username"),
+      Uri.parse(
+        "https://www.tiktok.com/@${username.toString().trim().replaceFirst("@", "")}",
+      ),
+      webOnlyWindowName: "_blank",
+    );
+  }
+
+  Future<void> openYoutube() async {
+    final username = application.value?.youtubeUsername;
+    if (username == null || username.toString().trim().isEmpty) return;
+
+    await launchUrl(
+      Uri.parse(
+        "https://www.youtube.com/@${username.toString().trim().replaceFirst("@", "")}",
+      ),
       webOnlyWindowName: "_blank",
     );
   }
@@ -167,7 +181,33 @@ class AthleteApplicationDetailController extends BaseController {
         "code": txtApproveCode.text,
       },
     );
+    String? athleteId;
     await reqAddAthlete.responseHandler(
+      res: (res) => athleteId = res["id"],
+      err: (err) {
+        hasError = true;
+        showErrSnackbar(msg: err);
+      },
+    );
+
+    if (hasError || athleteId == null) {
+      isLoadingAction.value = false;
+      return;
+    }
+
+    final reqProfile = await athleteRepo.upsertProfile(
+      body: {
+        "athlete_id": athleteId,
+        "application_id": application.value?.id,
+        "phone": application.value?.phone,
+        "city": application.value?.city,
+        "instagram_username": application.value?.instagramUsername,
+        "tiktok_username": application.value?.tiktokUsername,
+        "youtube_username": application.value?.youtubeUsername,
+        "training_focus": application.value?.trainingFocus,
+      },
+    );
+    await reqProfile.responseHandler(
       res: (res) {},
       err: (err) {
         hasError = true;
