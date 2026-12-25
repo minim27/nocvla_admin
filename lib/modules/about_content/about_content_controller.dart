@@ -82,15 +82,11 @@ class AboutContentController extends BaseController {
   }
 
   Future<void> pickImage(String key) async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-    final file = result?.files.firstOrNull;
-    if (file?.bytes == null) return;
+    final file = await FilePicker.pickFile(type: FileType.image);
+    if (file == null) return;
 
-    images[key]!.newFileName = file!.name;
-    images[key]!.newBytes.value = file.bytes;
+    images[key]!.newFileName = file.name;
+    images[key]!.newBytes.value = await file.readAsBytes();
   }
 
   Future<void> save() async {

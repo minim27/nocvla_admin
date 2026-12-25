@@ -126,16 +126,12 @@ class AthleteApplicationDetailController extends BaseController {
   }
 
   Future<void> pickApprovePicture() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-
-    if (result == null || result.files.single.bytes == null) return;
+    final file = await FilePicker.pickFile(type: FileType.image);
+    if (file == null) return;
 
     approvePicture.value = AthletePicture(
-      newBytes: result.files.single.bytes,
-      newFileName: result.files.single.name,
+      newBytes: await file.readAsBytes(),
+      newFileName: file.name,
     );
   }
 

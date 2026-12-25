@@ -97,15 +97,11 @@ class EarlyAccessController extends BaseController {
   }
 
   Future<void> pickBackground() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-    final file = result?.files.firstOrNull;
-    if (file?.bytes == null) return;
+    final file = await FilePicker.pickFile(type: FileType.image);
+    if (file == null) return;
 
-    background.newFileName = file!.name;
-    background.newBytes.value = file.bytes;
+    background.newFileName = file.name;
+    background.newBytes.value = await file.readAsBytes();
   }
 
   Future<bool> saveContent() async {
@@ -204,19 +200,11 @@ class EarlyAccessController extends BaseController {
   }
 
   Future<void> pickImages() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      allowMultiple: true,
-      withData: true,
-    );
+    final result = await FilePicker.pickFiles(type: FileType.image);
 
-    if (result == null) return;
-
-    for (final file in result.files) {
-      if (file.bytes == null) continue;
-      images.add(
-        EarlyAccessImageItem(newBytes: file.bytes, newFileName: file.name),
-      );
+    for (final file in result) {
+      final bytes = await file.readAsBytes();
+      images.add(EarlyAccessImageItem(newBytes: bytes, newFileName: file.name));
     }
   }
 

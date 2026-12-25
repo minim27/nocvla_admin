@@ -349,8 +349,7 @@ class ProductDetailController extends BaseController {
   Future<void> removeSizeTag({required int index}) async {
     final confirmed = await showMyConfirmDialog(
       title: "Hapus Ukuran Ini?",
-      message:
-          "Kolom stok utk ukuran ini akan hilang dari semua warna. Data yang sudah dihapus tidak bisa dikembalikan.",
+      message: "Kolom stok utk ukuran ini akan hilang dari semua warna. Data yang sudah dihapus tidak bisa dikembalikan.",
     );
     if (!confirmed) return;
 
@@ -380,15 +379,11 @@ class ProductDetailController extends BaseController {
   }
 
   Future<void> pickSizeChart() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-    final file = result?.files.firstOrNull;
-    if (file?.bytes == null) return;
+    final file = await FilePicker.pickFile(type: FileType.image);
+    if (file == null) return;
 
-    sizeChartName = file!.name;
-    sizeChartBytes.value = file.bytes;
+    sizeChartName = file.name;
+    sizeChartBytes.value = await file.readAsBytes();
   }
 
   void removeSizeChart() {
@@ -422,18 +417,12 @@ class ProductDetailController extends BaseController {
   }
 
   Future<void> pickImage({required int colorIndex}) async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      allowMultiple: true,
-      withData: true,
-    );
+    final result = await FilePicker.pickFiles(type: FileType.image);
 
-    if (result == null) return;
-
-    for (final file in result.files) {
-      if (file.bytes == null) continue;
+    for (final file in result) {
+      final bytes = await file.readAsBytes();
       colorTags[colorIndex].gallery.add(
-        GalleryImage(newBytes: file.bytes, newFileName: file.name),
+        GalleryImage(newBytes: bytes, newFileName: file.name),
       );
     }
   }

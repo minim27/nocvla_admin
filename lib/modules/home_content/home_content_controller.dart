@@ -73,20 +73,14 @@ class HomeContentController extends BaseController {
   Map<String, dynamic>? findProduct(dynamic id) =>
       resProducts.firstWhereOrNull((e) => e["id"] == id);
 
-  Future<PlatformFile?> pickImage() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-
-    return result?.files.firstOrNull;
-  }
+  Future<PlatformFile?> pickImage() =>
+      FilePicker.pickFile(type: FileType.image);
 
   Future<void> pickHeroImage({required HeroItem item}) async {
     final file = await pickImage();
-    if (file?.bytes == null) return;
+    if (file == null) return;
 
-    item.newBytes = file!.bytes;
+    item.newBytes = await file.readAsBytes();
     item.newFileName = file.name;
     heroes.refresh();
   }
@@ -117,9 +111,9 @@ class HomeContentController extends BaseController {
 
   Future<void> pickSeriesImage({required SeriesItem item}) async {
     final file = await pickImage();
-    if (file?.bytes == null) return;
+    if (file == null) return;
 
-    item.newBytes = file!.bytes;
+    item.newBytes = await file.readAsBytes();
     item.newFileName = file.name;
     series.refresh();
   }

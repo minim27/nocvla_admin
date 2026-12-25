@@ -114,7 +114,7 @@ class _MyDropdownState extends State<MyDropdown> {
                   ),
                   keyboardType: TextInputType.text,
                   textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
+                  decoration: .new(
                     hintText: (widget.hintTextSearch == null)
                         ? ""
                         : widget.hintTextSearch!.tr,
@@ -124,17 +124,17 @@ class _MyDropdownState extends State<MyDropdown> {
                       color: MyColors.primary80,
                     ),
                     contentPadding: const EdgeInsets.only(left: 12, top: 12),
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    disabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    errorBorder: InputBorder.none,
-                    focusedErrorBorder: InputBorder.none,
+                    border: .none,
+                    enabledBorder: .none,
+                    disabledBorder: .none,
+                    focusedBorder: .none,
+                    errorBorder: .none,
+                    focusedErrorBorder: .none,
                   ),
                 ),
               ),
               decoratorProps: DropDownDecoratorProps(
-                decoration: InputDecoration(
+                decoration: .new(
                   hintText: (widget.selectedItem ?? widget.hintText.tr),
                   hintStyle: TextStyle(
                     fontSize: 14,
@@ -142,7 +142,7 @@ class _MyDropdownState extends State<MyDropdown> {
                     color: widget.textColor,
                   ),
                   contentPadding: const EdgeInsets.only(left: 12, top: 11),
-                  border: InputBorder.none,
+                  border: .none,
                 ),
               ),
               onSelected: widget.onChanged,
